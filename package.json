@@ -1,0 +1,24 @@
+{
+  "name": "fb-group-extractor",
+  "version": "1.0.0",
+  "description": "Chrome Extension (Manifest V3) to extract publicly visible Facebook Group posts and comments for research, analytics and reporting. All processing happens locally in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.28",
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}

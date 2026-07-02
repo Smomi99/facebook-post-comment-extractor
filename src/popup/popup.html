@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FB Group Extractor</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">📊</span>
+        <div>
+          <h1>FB Group Extractor</h1>
+          <p class="subtitle">Local-only posts &amp; comments export</p>
+        </div>
+      </div>
+      <label class="debug-toggle" title="Verbose debug logging">
+        <input type="checkbox" id="debug" />
+        <span>Debug</span>
+      </label>
+    </header>
+
+    <!-- Shown when the active tab is not a Facebook Group. -->
+    <div id="not-group-banner" class="banner banner--warn hidden">
+      Open a <strong>Facebook Group</strong> tab, then reopen this popup.
+    </div>
+
+    <section class="card">
+      <h2>Group Information</h2>
+      <div class="kv">
+        <span class="k">Name</span>
+        <span class="v" id="group-name">—</span>
+      </div>
+      <div class="kv">
+        <span class="k">URL</span>
+        <a class="v link" id="group-url" href="#" target="_blank" rel="noopener">—</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Date Filter</h2>
+      <div class="row">
+        <label class="field">
+          <span>Start date</span>
+          <input type="date" id="startDate" />
+        </label>
+        <label class="field">
+          <span>End date</span>
+          <input type="date" id="endDate" />
+        </label>
+      </div>
+      <p class="hint">Leave blank for no bound. Only posts inside the range are collected.</p>
+    </section>
+
+    <section class="card">
+      <h2>Extraction Options</h2>
+      <div class="row">
+        <label class="field">
+          <span>Max posts (0 = ∞)</span>
+          <input type="number" id="maxPosts" min="0" step="1" />
+        </label>
+        <label class="field">
+          <span>Max comments / post</span>
+          <input type="number" id="maxCommentsPerPost" min="0" step="1" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span>Date strategy</span>
+          <select id="dateStrategy">
+            <option value="fast">Fast (chronological + early stop)</option>
+            <option value="safe">Safe (ignore ordering)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Early-stop threshold</span>
+          <input type="number" id="earlyStopThreshold" min="1" step="1" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Max scroll cycles</span>
+        <input type="number" id="maxScrollCycles" min="1" step="1" />
+      </label>
+
+      <div class="checks">
+        <label><input type="checkbox" id="includeComments" /> Include comments</label>
+        <label><input type="checkbox" id="includeReplies" /> Include replies</label>
+        <label><input type="checkbox" id="autoScroll" /> Auto scroll</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Controls</h2>
+      <div class="btn-grid">
+        <button id="btn-start" class="btn btn--primary">▶ Start</button>
+        <button id="btn-pause" class="btn" disabled>⏸ Pause</button>
+        <button id="btn-resume" class="btn" disabled>⏵ Resume</button>
+        <button id="btn-stop" class="btn btn--danger" disabled>⏹ Stop</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Progress</h2>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-label" class="progress-label">0%</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span id="stat-processed">0</span><label>Processed</label></div>
+        <div class="stat"><span id="stat-collected">0</span><label>Collected</label></div>
+        <div class="stat"><span id="stat-comments">0</span><label>Comments</label></div>
+        <div class="stat"><span id="stat-eta">—</span><label>ETA</label></div>
+      </div>
+      <div class="kv">
+        <span class="k">Status</span>
+        <span class="v" id="status-msg">Idle</span>
+      </div>
+      <div class="kv">
+        <span class="k">Current</span>
+        <span class="v truncate" id="current-post">—</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Export</h2>
+      <div class="btn-grid">
+        <button id="btn-csv" class="btn">⬇ CSV</button>
+        <button id="btn-xlsx" class="btn">⬇ Excel</button>
+        <button id="btn-json" class="btn">⬇ JSON</button>
+        <button id="btn-clear" class="btn btn--danger">🗑 Clear</button>
+      </div>
+    </section>
+
+    <section class="card debug-card hidden" id="debug-card">
+      <h2>Debug console</h2>
+      <div id="debug-log" class="debug-log"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>100% local · never uploads · no credentials read</span>
+    </footer>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
